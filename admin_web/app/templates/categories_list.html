@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Категории - Админка ФЦБ{% endblock %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-bold">Категории</h2>
+        {% if user.role.value in ['editor', 'admin'] %}
+        <button onclick="document.getElementById('addForm').classList.toggle('hidden')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Добавить категорию</button>
+        {% endif %}
+    </div>
+    
+    <div id="addForm" class="hidden mb-4 p-4 bg-gray-50 rounded">
+        <form method="post" action="/categories" class="flex gap-2">
+            <input type="text" name="name" placeholder="Название" required class="border rounded px-3 py-2 flex-1">
+            <input type="number" name="sort_order" placeholder="Порядок" value="0" class="border rounded px-3 py-2 w-24">
+            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Создать</button>
+        </form>
+    </div>
+    
+    <table class="min-w-full bg-white">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="px-4 py-2">ID</th>
+                <th class="px-4 py-2">Название</th>
+                <th class="px-4 py-2">Порядок</th>
+                <th class="px-4 py-2">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cat in categories %}
+            <tr class="border-b">
+                <td class="px-4 py-2">{{ cat.id }}</td>
+                <td class="px-4 py-2">{{ cat.name }}</td>
+                <td class="px-4 py-2">{{ cat.sort_order }}</td>
+                <td class="px-4 py-2">
+                    <a href="/categories/{{ cat.id }}/edit" class="text-blue-600 hover:underline">Редактировать</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

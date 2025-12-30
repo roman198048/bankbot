@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Админка ФЦБ{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://unpkg.com/htmx.org/dist/ext/json-enc.js"></script>
+</head>
+<body class="bg-gray-100">
+    {% if user %}
+    <nav class="bg-blue-600 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">Админка ФЦБ</h1>
+            <div class="flex gap-4">
+                <a href="/" class="hover:underline">Главная</a>
+                <a href="/categories" class="hover:underline">Категории</a>
+                <a href="/qa" class="hover:underline">Q/A</a>
+                <a href="/publications" class="hover:underline">Публикации</a>
+                <a href="/leads" class="hover:underline">Лиды</a>
+                <span class="text-gray-300">{{ user.email }} ({{ user.role.value }})</span>
+                <form method="post" action="/auth/logout" class="inline">
+                    <button type="submit" class="hover:underline">Выход</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+    <main class="container mx-auto p-6">
+        {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
+

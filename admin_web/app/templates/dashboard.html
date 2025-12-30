@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Админка ФЦБ{% endblock %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow">
+    <h2 class="text-2xl font-bold mb-4">Добро пожаловать, {{ user.email }}!</h2>
+    <p class="text-gray-600 mb-6">Выберите раздел для работы:</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/categories" class="bg-blue-500 text-white p-6 rounded-lg hover:bg-blue-600 text-center">
+            <h3 class="text-xl font-bold mb-2">Категории</h3>
+            <p class="text-sm">Управление категориями</p>
+        </a>
+        <a href="/qa" class="bg-green-500 text-white p-6 rounded-lg hover:bg-green-600 text-center">
+            <h3 class="text-xl font-bold mb-2">Q/A</h3>
+            <p class="text-sm">Вопросы и ответы</p>
+        </a>
+        <a href="/publications" class="bg-purple-500 text-white p-6 rounded-lg hover:bg-purple-600 text-center">
+            <h3 class="text-xl font-bold mb-2">Публикации</h3>
+            <p class="text-sm">Версии и публикации</p>
+        </a>
+        <a href="/leads" class="bg-orange-500 text-white p-6 rounded-lg hover:bg-orange-600 text-center">
+            <h3 class="text-xl font-bold mb-2">Лиды</h3>
+            <p class="text-sm">Заявки из бота</p>
+        </a>
+    </div>
+</div>
+{% endblock %}
+
